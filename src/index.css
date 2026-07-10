@@ -1,0 +1,473 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-apple-black: #050505;
+  --color-apple-dark: #0A0A0A;
+  --color-apple-card: rgba(10, 10, 10, 0.6);
+  --color-apple-purple: #a855f7;
+  --color-apple-blue: #3b82f6;
+  
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  
+  --shadow-apple-glass: 0 4px 30px rgba(0, 0, 0, 0.8);
+  --shadow-apple-glow: 0 0 50px rgba(168, 85, 247, 0.1);
+}
+
+@utility glass {
+  background-color: rgba(10, 10, 10, 0.65);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+@utility bg-noise {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 250 250' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* Custom scrollbar for a premium look */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #050505;
+}
+::-webkit-scrollbar-thumb {
+  background: #1A1A1A;
+  border-radius: 9999px;
+  border: 2px solid #050505;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #2A2A2A;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #050505;
+}
+
+body {
+  background-color: #050505;
+  color: #FFFFFF;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+}
+
+
+/* Lenis smooth scrolling rules */
+html.lenis, html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+/* Animations */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 25s linear infinite;
+}
+
+@keyframes aurora-pulse {
+  0%, 100% {
+    opacity: 0.25;
+    transform: scale(1) translate(0px, 0px);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(1.1) translate(10px, -10px);
+  }
+}
+
+.animate-aurora {
+  animation: aurora-pulse 10s ease-in-out infinite;
+}
+
+/* Ripple effect styles */
+.ripple-container {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: scale(0);
+  animation: ripple-animation 0.6s ease-out;
+  pointer-events: none;
+}
+
+@keyframes ripple-animation {
+  to {
+    transform: scale(3.5);
+    opacity: 0;
+  }
+}
+
+/* Custom Grid Utility Background */
+.bg-grid-pattern {
+  background-size: 60px 60px;
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+}
+
+/* Animated active nav underline */
+.animated-underline {
+  position: relative;
+}
+.animated-underline::after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  transform: scaleX(0);
+  height: 2px;
+  bottom: -4px;
+  left: 0;
+  background-color: currentColor;
+  transform-origin: bottom right;
+  transition: transform 0.25s ease-out;
+}
+.animated-underline:hover::after {
+  transform: scaleX(1);
+  transform-origin: bottom left;
+}
+
+/* =========================================================
+   LIGHT THEME OVERRIDES (ELEGANT LIGHT GRAY DESIGN SYSTEM)
+   ========================================================= */
+
+html.light {
+  background-color: #F8F9FA !important;
+}
+
+html.light body {
+  background-color: #F8F9FA !important;
+  color: #0F172A !important;
+}
+
+/* ── Grid overlay ────────────────────────────────────────── */
+html.light .bg-grid-pattern {
+  background-image:
+    linear-gradient(to right, rgba(0, 0, 0, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.04) 1px, transparent 1px) !important;
+}
+
+/* ── Section backgrounds ─────────────────────────────────── */
+/* Tailwind custom token bg-apple-black */
+html.light .bg-apple-black {
+  background-color: #F8F9FA !important;
+}
+/* Literal #050505 class */
+html.light .bg-\[\#050505\] {
+  background-color: #F8F9FA !important;
+}
+/* bg-[#0A0A0A]/50 – alternating sections */
+html.light .bg-\[\#0A0A0A\]\/50 {
+  background-color: rgba(241, 245, 249, 0.9) !important;
+}
+html.light .bg-\[\#0A0A0A\]\/85 {
+  background-color: rgba(255, 255, 255, 0.85) !important;
+}
+html.light .bg-\[\#0A0A0A\]\/90 {
+  background-color: rgba(255, 255, 255, 0.92) !important;
+}
+/* bg-[#0A0A0A]/95 – certificate card inner background */
+html.light .bg-\[\#0A0A0A\]\/95 {
+  background-color: rgba(255, 255, 255, 0.97) !important;
+}
+html.light .bg-apple-dark {
+  background-color: #F1F5F9 !important;
+}
+
+/* ── Glass utility ───────────────────────────────────────── */
+html.light .glass {
+  background-color: rgba(255, 255, 255, 0.88) !important;
+  border-color: rgba(15, 23, 42, 0.1) !important;
+  box-shadow: 0 4px 24px rgba(15, 23, 42, 0.08), 0 1px 4px rgba(15, 23, 42, 0.04) !important;
+}
+
+/* ── Scrollbar ───────────────────────────────────────────── */
+html.light ::-webkit-scrollbar-track {
+  background: #F8F9FA !important;
+}
+html.light ::-webkit-scrollbar-thumb {
+  background: #CBD5E1 !important;
+  border: 2px solid #F8F9FA !important;
+}
+html.light ::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8 !important;
+}
+
+/* ── Text colours ────────────────────────────────────────── */
+/* Primary text (headings) — near-black.
+   Exception: inside the lightbox modal which stays dark — handled below. */
+html.light .text-white {
+  color: #0F172A !important;
+}
+
+/* Body text tiers */
+html.light .text-slate-100,
+html.light .text-slate-200,
+html.light .text-slate-300 {
+  color: #334155 !important;
+}
+html.light .text-slate-400 {
+  color: #475569 !important;
+}
+html.light .text-slate-500 {
+  color: #64748B !important;
+}
+/* Fix: was #94A3B8 (very light), now a readable mid-tone */
+html.light .text-slate-600 {
+  color: #475569 !important;
+}
+
+/* Accent colours — deepen for light backgrounds */
+html.light .text-purple-400 {
+  color: #7c3aed !important;
+}
+html.light .text-purple-300 {
+  color: #6d28d9 !important;
+}
+html.light .text-blue-400 {
+  color: #2563eb !important;
+}
+html.light .text-violet-400 {
+  color: #6d28d9 !important;
+}
+html.light .text-violet-300 {
+  color: #5b21b6 !important;
+}
+html.light .text-pink-400 {
+  color: #be185d !important;
+}
+html.light .text-amber-400 {
+  color: #b45309 !important;
+}
+html.light .text-emerald-400 {
+  color: #047857 !important;
+}
+
+/* ── Border overrides ────────────────────────────────────── */
+html.light .border-white\/5 {
+  border-color: rgba(15, 23, 42, 0.08) !important;
+}
+html.light .border-white\/8 {
+  border-color: rgba(15, 23, 42, 0.1) !important;
+}
+html.light .border-white\/10 {
+  border-color: rgba(15, 23, 42, 0.12) !important;
+}
+html.light .border-white\/20 {
+  border-color: rgba(15, 23, 42, 0.18) !important;
+}
+
+/* ── Background micro utilities ──────────────────────────── */
+html.light .bg-white\/2 {
+  background-color: rgba(15, 23, 42, 0.03) !important;
+}
+html.light .bg-white\/5 {
+  background-color: rgba(15, 23, 42, 0.05) !important;
+}
+html.light .bg-white\/10 {
+  background-color: rgba(15, 23, 42, 0.07) !important;
+}
+html.light .bg-black\/50 {
+  background-color: rgba(0, 0, 0, 0.18) !important;
+}
+html.light .bg-black\/20 {
+  background-color: rgba(0, 0, 0, 0.08) !important;
+}
+
+/* ── Form inputs ─────────────────────────────────────────── */
+html.light input,
+html.light textarea {
+  color: #0F172A !important;
+  background-color: rgba(15, 23, 42, 0.04) !important;
+  border-color: rgba(15, 23, 42, 0.12) !important;
+}
+html.light input:focus,
+html.light textarea:focus {
+  border-color: rgba(109, 40, 217, 0.5) !important;
+  background-color: rgba(255, 255, 255, 0.95) !important;
+}
+
+/* ── Skills progress bar track ───────────────────────────── */
+/* bg-white/5 is near-invisible on white cards; give it a visible track */
+html.light .bg-white\/5.rounded-full {
+  background-color: rgba(15, 23, 42, 0.1) !important;
+}
+
+/* ── Skills & tabs ───────────────────────────────────────── */
+/* Active tab text should stay near-black (text-white remapped above is fine).
+   The active pill bg-white/5 needs a visible tint. */
+html.light .bg-white\/5.border.rounded-full {
+  background-color: rgba(109, 40, 217, 0.08) !important;
+  border-color: rgba(109, 40, 217, 0.2) !important;
+}
+/* Violet badge pill on skill cards */
+html.light .bg-violet-500\/10 {
+  background-color: rgba(109, 40, 217, 0.1) !important;
+}
+html.light .border-violet-500\/20 {
+  border-color: rgba(109, 40, 217, 0.25) !important;
+}
+
+/* ── Hero section ────────────────────────────────────────── */
+/* Status badge */
+html.light .border-violet-500\/20 {
+  border-color: rgba(109, 40, 217, 0.25) !important;
+}
+/* Scroll-down mouse border */
+html.light .border-white\/10 {
+  border-color: rgba(15, 23, 42, 0.15) !important;
+}
+
+/* ── Timeline ────────────────────────────────────────────── */
+/* Keep gradient line visible */
+html.light .bg-gradient-to-b.from-purple-500 {
+  background-image: linear-gradient(to bottom, #7c3aed, #4f46e5, #2563eb) !important;
+}
+/* Timeline node circle */
+html.light .border-purple-500\/50 {
+  border-color: rgba(124, 58, 237, 0.5) !important;
+}
+/* Institution subdued label — was slate-400 → already remapped */
+
+/* ── Contact section ─────────────────────────────────────── */
+/* Icon wrapper backgrounds */
+html.light .group-hover\:bg-violet-500\/10:hover {
+  background-color: rgba(109, 40, 217, 0.1) !important;
+}
+html.light .group-hover\:border-violet-500\/20:hover {
+  border-color: rgba(109, 40, 217, 0.25) !important;
+}
+
+/* ── Footer ──────────────────────────────────────────────── */
+html.light footer.w-full {
+  background-color: #EEF2F7 !important;
+  border-top-color: rgba(15, 23, 42, 0.08) !important;
+}
+/* Footer social icons */
+html.light footer .text-slate-500 {
+  color: #64748B !important;
+}
+html.light footer .hover\:text-white:hover {
+  color: #0F172A !important;
+}
+/* Back-to-top button */
+html.light footer button.text-white {
+  color: #0F172A !important;
+}
+
+/* ── Hover text overrides (general) ─────────────────────── */
+html.light .hover\:text-white:hover {
+  color: #0F172A !important;
+}
+html.light a:hover {
+  color: #0F172A !important;
+}
+
+/* ── Button ghost variant ────────────────────────────────── */
+html.light .hover\:bg-white\/10:hover {
+  background-color: rgba(15, 23, 42, 0.07) !important;
+}
+html.light .hover\:bg-white\/5:hover {
+  background-color: rgba(15, 23, 42, 0.05) !important;
+}
+
+/* ── Gradient decorative accents ─────────────────────────── */
+html.light .bg-gradient-to-tr.from-white\/10 {
+  --tw-gradient-from: rgba(0, 0, 0, 0.04) !important;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   LIGHTBOX MODAL EXCEPTION
+   The certificate lightbox sits on a black/85 overlay.
+   ALL text and icon colours inside it must stay white/light.
+   Use .lightbox-modal as the scope anchor.
+   ═══════════════════════════════════════════════════════════ */
+html.light .lightbox-modal .text-white {
+  color: #FFFFFF !important;
+}
+html.light .lightbox-modal .text-slate-300 {
+  color: #CBD5E1 !important;
+}
+html.light .lightbox-modal .text-slate-400 {
+  color: #94A3B8 !important;
+}
+html.light .lightbox-modal .text-slate-500 {
+  color: #64748B !important;
+}
+html.light .lightbox-modal .bg-white\/5 {
+  background-color: rgba(255, 255, 255, 0.07) !important;
+}
+html.light .lightbox-modal .bg-white\/10 {
+  background-color: rgba(255, 255, 255, 0.12) !important;
+}
+html.light .lightbox-modal .hover\:bg-white\/10:hover {
+  background-color: rgba(255, 255, 255, 0.14) !important;
+}
+html.light .lightbox-modal .border-white\/10 {
+  border-color: rgba(255, 255, 255, 0.12) !important;
+}
+html.light .lightbox-modal .border-white\/20 {
+  border-color: rgba(255, 255, 255, 0.22) !important;
+}
+html.light .lightbox-modal .hover\:border-white\/20:hover {
+  border-color: rgba(255, 255, 255, 0.25) !important;
+}
+html.light .lightbox-modal .glass {
+  background-color: rgba(15, 15, 15, 0.75) !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6) !important;
+}
+html.light .lightbox-modal .border-white\/8 {
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
